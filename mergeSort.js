@@ -1,79 +1,37 @@
-function ownSort(arr) {
-	if (arr.length <= 1) return arr;
-
-	if (arr.length === 2) {
-		const a = arr[0];
-		const b = arr[1];
-
-		if (a > b) {
-			arr[0] = b;
-			arr[1] = a;
-		}
+function mergeSort(arr) {
+	if (arr.length <= 1) {
 		return arr;
 	}
 
-	let min = Infinity;
-	let max = -Infinity;
+	const mid = Math.floor(arr.length / 2);
+	const firstHalf = mergeSort(arr.slice(0, mid));
+	const secondHalf = mergeSort(arr.slice(mid));
 
-	while (true) {
-		let i = 0;
-		while (true) {
-			if (i + 1 > arr.length - 1) {
-				break;
-			}
-			const [a, b] = mergeSort(arr.slice(i, i + 2));
-			arr[i] = a;
-			arr[i + 1] = b;
+	console.log({ firstHalf, secondHalf });
+
+	const sortedArr = [];
+
+	let i = 0;
+	let j = 0;
+	while (i < firstHalf.length && j < secondHalf.length) {
+		if (firstHalf[i] < secondHalf[j]) {
+			sortedArr.push(firstHalf[i]);
 			i += 1;
-			if (a < min) {
-				min = a;
-			}
-			if (b > max) {
-				max = b;
-			}
+		} else {
+			sortedArr.push(secondHalf[j]);
+			j += 1;
 		}
-		if (min === arr[0] && max === arr[arr.length - 1]) return arr;
 	}
+
+	return [...sortedArr, ...firstHalf.slice(i), ...secondHalf.slice(j)];
 }
+
 const input = [3, 2, 1];
 const input1 = [3, 2, 1, 13, 8, 5, 0, 1];
 const input2 = [105, 79, 100, 110];
 const input3 = [];
 const input4 = [99];
 const input5 = [2, 1];
-
-// console.log(ownSort(input1));
-// console.log(ownSort(input2));
-// console.log(ownSort(input3));
-// console.log(ownSort(input4));
-// console.log(ownSort(input5));
-
-function mergeSort(arr) {
-	if (arr.length <= 1) {
-		return arr;
-	}
-
-	const half = arr.length / 2;
-
-	const firstHalf = arr.slice(0, half);
-	const secondHalf = arr.slice(half);
-
-	const firstSorted = mergeSort(firstHalf);
-	const secondSorted = mergeSort(secondHalf);
-
-	const sortedArr = [];
-
-	while (firstSorted.length > 0 || secondSorted.length > 0) {
-		const left = firstSorted[0];
-		const right = secondSorted[0];
-		if (left < right || right === undefined) {
-			sortedArr.push(firstSorted.shift());
-		} else {
-			sortedArr.push(secondSorted.shift());
-		}
-	}
-	return sortedArr;
-}
 
 console.log(mergeSort(input1));
 console.log(mergeSort(input2));
